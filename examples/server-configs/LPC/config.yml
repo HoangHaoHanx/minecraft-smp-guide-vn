@@ -1,0 +1,11 @@
+# ==============================================================================
+# LPC (LUCKPERMS CHAT) SAMPLE CONFIG — CLEAN MINIMALIST CHAT FORMAT
+# Requires LuckPerms + PlaceholderAPI
+# ==============================================================================
+
+chat-format: "{prefix}&f{name} &8» &f{message}"
+
+# Optional per-group message color highlight for staff
+group-formats:
+  admin: "{prefix}&f{name} &8» &#fef08a{message}"
+  mod: "{prefix}&f{name} &8» &#e0f2fe{message}"

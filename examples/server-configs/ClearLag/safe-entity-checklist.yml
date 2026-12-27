@@ -1,0 +1,37 @@
+# ==============================================================================
+# CLEARLAG SAFE ENTITY CONFIGURATION SNIPPET
+# Prevents accidental deletion of player boats, villagers, pets & armor stands!
+# Pair with LetMeDespawn so zombies holding items despawn naturally.
+# ==============================================================================
+
+auto-removal:
+  enabled: true
+  broadcast-message: '&a[Cleanup] &7Removed &f+RemoveAmount &7unclaimed ground items!'
+  broadcast-removal: true
+  autoremoval-interval: 600
+  world-filter:
+    # Do not spam or run entity sweeps inside the isolated void waiting lobby
+    - lobby
+  boat: false
+  falling-block: false
+  experience-orb: false
+  painting: false
+  projectile: true
+  item: true
+  itemframe: false
+  minecart: false
+  primed-tnt: false
+  # Never wipe custom items, shulker boxes, or high-tier gear dropped moments before a sweep:
+  item-filter:
+    - DIAMOND_SWORD
+    - DIAMOND_PICKAXE
+    - NETHERITE_SWORD
+    - NETHERITE_PICKAXE
+    - NETHERITE_INGOT
+    - ELYTRA
+    - TOTEM_OF_UNDYING
+    - SHULKER_BOX
+    - WHITE_SHULKER_BOX
+    - BLACK_SHULKER_BOX
+  remove-entities:
+    - Arrow !isMounted

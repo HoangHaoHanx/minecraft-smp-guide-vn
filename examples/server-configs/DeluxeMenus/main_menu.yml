@@ -1,0 +1,77 @@
+# ==============================================================================
+# DELUXEMENUS SAMPLE HUB GUI — CENTRAL /SMP PLAYER DASHBOARD
+# Clean 27-slot menu connecting RTP, PvP Arena, Jobs, Auction House & Rewards
+# ==============================================================================
+
+menu_title: '&8ExampleSMP • Server Menu'
+open_command:
+  - smp
+  - hubmenu
+size: 27
+
+items:
+  'wilderness_rtp':
+    material: GRASS_BLOCK
+    slot: 10
+    display_name: '&aRandom Teleport (Wilderness)'
+    lore:
+      - '&7Teleport to a safe random location'
+      - '&7inside the Survival SMP world.'
+      - ''
+      - '&eClick to teleport (/rtp)'
+    click_commands:
+      - '[close]'
+      - '[player] rtp'
+
+  'pvp_arena':
+    material: DIAMOND_SWORD
+    slot: 12
+    hide_attributes: true
+    display_name: '&6PvP Arena'
+    lore:
+      - '&7Enter the free-for-all & 1v1 arena.'
+      - '&cWarning: 15s Combat-Tag is active!'
+      - ''
+      - '&eClick to open Mode Selector'
+    click_commands:
+      - '[close]'
+      - '[player] modes'
+
+  'jobs_menu':
+    material: IRON_PICKAXE
+    slot: 14
+    hide_attributes: true
+    display_name: '&bJobs & Professions'
+    lore:
+      - '&7Earn money by mining, farming,'
+      - '&7woodcutting, and hunting.'
+      - ''
+      - '&eClick to browse jobs (/jobs)'
+    click_commands:
+      - '[close]'
+      - '[player] jobs browse'
+
+  'auction_house':
+    material: GOLD_INGOT
+    slot: 16
+    display_name: '&ePlayer Auction House'
+    lore:
+      - '&7Buy and sell gear with other players.'
+      - '&7Your Balance: &a$%vault_eco_balance_formatted%'
+      - ''
+      - '&eClick to open (/ah)'
+    click_commands:
+      - '[close]'
+      - '[player] ah'
+
+  'daily_rewards':
+    material: CHEST
+    slot: 22
+    display_name: '&dDaily Login Rewards'
+    lore:
+      - '&7Claim daily supplies and crate keys!'
+      - ''
+      - '&eClick to open (/reward)'
+    click_commands:
+      - '[close]'
+      - '[player] reward'
