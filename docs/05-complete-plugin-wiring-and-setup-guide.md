@@ -11,6 +11,7 @@ Install shared libraries **before** installing the gameplay plugins that depend 
 | Library Plugin | Required By | Key Setup Note |
 | :--- | :--- | :--- |
 | `PacketEvents` (`packetevents-spigot`) | Packet-level anti-cheat, hologram/NPC & protocol hooks | Keep updated to match your exact Minecraft minor protocol (e.g. `2.14+` for `1.21.6+` / `26.3`). |
+| `ProtocolLib` *(optional legacy)* | Older plugins compiled specifically against ProtocolLib | Skip if none of your installed plugins require it; modern Paper plugins prefer `PacketEvents`. |
 | `Vault` | `EssentialsX`, `Jobs`, `PlayerAuctions`, `QuickShop-Hikari`, `AxTrade`, `TAB` | Bridges permissions & primary `$` economy; requires an economy provider (`EssentialsX`). |
 | `PlaceholderAPI` | `TAB`, `DeluxeMenus`, `LPC`, `FancyHolograms`, `InfiniteAnnouncements`, `ExcellentCrates` | Run `/papi ecloud download Player`, `Vault`, `LuckPerms`, `Server`, `Statistic`, then `/papi reload`. |
 | `CMILib` | `Jobs Reborn` | Required core library for `Jobs` GUIs, bossbars, and localized item names. |

@@ -69,11 +69,12 @@ The architectural patterns and UX workflows documented in this repository draw i
 > [!CAUTION]
 > **Never** download plugins from "leaked/cracked" sites — injected malware (`Hostflow`, `Fractureiser`, or hidden backdoors) is the #1 cause of compromised Minecraft servers. Below is the **complete 50-plugin production stack**, organized into 7 layers with official upstream links and how-to notes (see **[Chapter 5](docs/05-complete-plugin-wiring-and-setup-guide.md)** for full wiring instructions):
 
-### 3.1. Server Core, Protocol Libraries & Profiler (7)
+### 3.1. Server Core, Protocol Libraries & Profiler (8)
 | Plugin / Core | Official Source | Role & Setup Tip |
 | :--- | :--- | :--- |
 | **`PaperMC`** / **`LeafMC`** (`1.21.6+` / `26.3`) | [papermc.io](https://papermc.io/downloads/paper) • [leafmc.one](https://www.leafmc.one/) | Core server engine with official Paper Native Dialog API support. |
 | **`PacketEvents`** | [Modrinth](https://modrinth.com/plugin/packetevents) • [GitHub](https://github.com/retrooper/packetevents) | High-speed Netty packet library; match version to your exact MC protocol. |
+| **`ProtocolLib`** *(Optional / Legacy)* | [GitHub](https://github.com/dmulloy2/ProtocolLib) | Legacy packet bridge only needed if an older plugin explicitly requires it. |
 | **`Vault`** | [SpigotMC](https://www.spigotmc.org/resources/vault.34315/) • [GitHub](https://github.com/MilkBowl/Vault) | Universal permissions & primary `$` economy API bridge. |
 | **`PlaceholderAPI`** | [Modrinth](https://modrinth.com/plugin/placeholderapi) • [GitHub](https://github.com/PlaceholderAPI/PlaceholderAPI) | Variable expansion engine for `TAB`, `DeluxeMenus`, `LPC`, and holograms. |
 | **`CMILib`** | [SpigotMC](https://www.spigotmc.org/resources/cmilib.87610/) • [Zrips](https://www.zrips.net/cmilib/) | Required shared GUI/item/locale library for `Jobs Reborn`. |
@@ -122,14 +123,14 @@ The architectural patterns and UX workflows documented in this repository draw i
 | **`PlayerAuctions`** | [SpigotMC](https://www.spigotmc.org/resources/player-auctions.83073/) | Global GUI Auction House (`/ah`) with configurable sales tax sinks. |
 | **`QuickShop-Hikari`** | [Modrinth](https://modrinth.com/plugin/quickshop-hikari) • [GitHub](https://github.com/Ghost-chu/QuickShop-Hikari) | Async physical chest shops inside player towns with claim & tax checks. |
 | **`AxTrade`** | [Modrinth](https://modrinth.com/plugin/axtrade) • [SpigotMC](https://www.spigotmc.org/resources/axtrade.111505/) | Scam-proof `/trade` GUI supporting items, `Vault` money, and `PlayerPoints`. |
-| **`DailyRewards`** | [SpigotMC](https://www.spigotmc.org/resources/daily-rewards.81780/) • [Modrinth](https://modrinth.com/Plugins?q=dailyrewards) | Daily login streak GUI (`/reward`) boosting player retention. |
+| **`DailyRewards`** | [Modrinth](https://modrinth.com/plugin/dailyrewards) • [SpigotMC](https://www.spigotmc.org/resources/daily-rewards.81780/) | Daily login streak GUI (`/reward`) boosting player retention. |
 | **`ExcellentCrates`** | [Modrinth](https://modrinth.com/plugin/excellentcrates) • [GitHub](https://github.com/nulli0n/ExcellentCrates-spigot) | Virtual-key reward crates & preview animations (requires `nightcore`). |
 
 ### 3.6. RPG Skills, Gameplay QoL & Proximity Voice Chat (4)
 | Plugin | Official Source | Role & Setup Tip |
 | :--- | :--- | :--- |
 | **`AuraSkills`** | [Modrinth](https://modrinth.com/plugin/auraskills) • [GitHub](https://github.com/Archy-X/AuraSkills) | RPG skills, stats, and mana abilities; set `action_bar.idle: false` to avoid HUD spam. |
-| **`Veinminer`** + **`Veinminer-Enchant`** | [Modrinth (Veinminer)](https://modrinth.com/datapack/veinminer) • [Enchant Addon](https://modrinth.com/datapack/veinminer-enchantment) | Vein-mine ores/trees only when tools carry the custom `VeinMiner` enchantment. |
+| **`Veinminer`** + **`Veinminer-Enchant`** | [Modrinth](https://modrinth.com/mod/OhduvhIc) • [GitHub](https://github.com/MiraculixxT/Veinminer) • [Enchant Addon](https://modrinth.com/mod/veinminer-enchantment) | Paper plugin pair that vein-mines ores/trees only when tools carry the `VeinMiner` enchantment. |
 | **`GSit`** | [Modrinth](https://modrinth.com/plugin/gsit) • [GitHub](https://github.com/Gecolay/GSit) | `/sit`, `/lay`, `/crawl` on stairs/slabs; block `/sit` inside PvP arenas! |
 | **`Simple Voice Chat`** | [Modrinth](https://modrinth.com/plugin/simple-voice-chat) • [GitHub](https://github.com/henkelmax/simple-voice-chat) | In-game proximity voice chat; allocate a dedicated UDP port (separate from `Geyser`). |
 
@@ -147,6 +148,9 @@ The architectural patterns and UX workflows documented in this repository draw i
 | **`Chunky`** | [Modrinth](https://modrinth.com/plugin/chunky) • [GitHub](https://github.com/pop4959/Chunky) | Pre-generate a `5000`-block radius in `world` before opening day (`/chunky start`). |
 | **`LetMeDespawn`** + **`ClearLag`** | [LetMeDespawn (Modrinth)](https://modrinth.com/plugin/letmedespawn) • [ClearLag (SpigotMC)](https://www.spigotmc.org/resources/clearlagg.68271/) | Natural despawning for item-holding mobs + safe ground-trash cleanup whitelist. |
 | **`AutoUpdatePlugins`** | [Modrinth](https://modrinth.com/plugin/autoupdateplugins) • [GitHub](https://github.com/NewAmazingPVP/AutoUpdatePlugins) | Automated plugin updater — run on a staging backup before applying to production! |
+
+> [!NOTE]
+> **Auto-generated folders you may see in `plugins/` (not separate downloads):** `bStats` (plugin telemetry config), `AxAPI` (generated by `AxTrade`), `RoseGarden` (generated by `PlayerPoints`), and `FancyAnalytics` (generated by `FancyHolograms` / `FancyNpcs`). You do **not** need to download JARs for these folders.
 
 ---
 
