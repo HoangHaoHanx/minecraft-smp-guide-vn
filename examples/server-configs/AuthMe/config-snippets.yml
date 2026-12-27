@@ -1,0 +1,31 @@
+# ==============================================================================
+# AUTHME RECOMMENDED SETTINGS FOR WAITING-LOBBY + CUSTOM NATIVE DIALOG FLOW
+# Merge these keys into your plugins/AuthMe/config.yml
+# ==============================================================================
+
+settings:
+  restrictions:
+    allowChat: false
+    # Hide global chat from unauthenticated players in the waiting lobby
+    hideChat: true
+    allowCommands:
+      - /login
+      - /l
+      - /register
+      - /reg
+    # Keep false when using a dedicated 'lobby' world so AuthMe does not snap
+    # players into Survival before they pick a game mode!
+    SaveQuitLocation: false
+    teleportUnAuthedToSpawn: true
+
+  registration:
+    enabled: true
+    messageInterval: 5
+    type: PASSWORD
+    # If using a custom Vietnamese Native Dialog plugin that waits for ForcePack RP first,
+    # disable AuthMe's built-in English preJoin/postJoin dialogs:
+    dialog:
+      preJoin:
+        enable: false
+      postJoin:
+        enable: false

@@ -1,0 +1,10 @@
+name: ExampleSMPStarterDialogs
+version: 1.0.0
+main: com.examplesmp.starterdialog.StarterDialogPlugin
+api-version: '1.21.6'
+author: HoangHaoHanx
+description: Clean starter boilerplate for Paper 1.21.6+ / 26.3 Mobile & Desktop Native Dialog UI
+commands:
+  modes:
+    description: Open the Mobile / Desktop Game Mode Selector
+    aliases: [menu]

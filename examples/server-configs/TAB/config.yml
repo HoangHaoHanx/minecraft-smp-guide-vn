@@ -1,0 +1,51 @@
+# ==============================================================================
+# TAB SAMPLE CONFIG — COMPACT MOBILE-FRIENDLY SCOREBOARD & LOBBY HIDING
+# ==============================================================================
+
+header-footer:
+  enabled: true
+  designs:
+    default:
+      header:
+        - ''
+        - '&#38bdf8&lEXAMPLE SMP &8• &7Sinh Tồn'
+        - '&7Trực tuyến: &a%online% &8| &7TPS: &a%tps%'
+        - ''
+      footer:
+        - ''
+        - '&7Ping: &f%ping%ms &8| &7Giờ: &f%time%'
+        - '&#7dd3fcplay.examplesmp.local'
+        - ''
+
+tablist-name-formatting:
+  enabled: true
+
+scoreboard-teams:
+  enabled: true
+  enable-collision: true
+  sorting-types:
+    - GROUPS:admin,mod,helper,mvp,vip,default
+    - PLACEHOLDER_A_TO_Z:%player%
+
+bossbar:
+  enabled: false
+
+scoreboard:
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: false
+  hidden-by-default: false
+  scoreboards:
+    main:
+      # Automatically hide scoreboard while player is inside the isolated 'lobby' world!
+      display-condition: '%world%!=lobby'
+      title: '&#38bdf8&lEXAMPLE SMP'
+      lines:
+        - ''
+        - '&b| &7Tên: &f%player%'
+        - '&b| &7Rank: &r%luckperms_prefix%'
+        - '&b| &7Xu: &e%vault_eco_balance_formatted%$'
+        - '&b| &7K/D: &a%statistic_player_kills%&8/&c%statistic_deaths%'
+        - '&b| &7Ping: &f%ping%ms'
+        - ''
+        - '  &#7dd3fcplay.examplesmp.local'

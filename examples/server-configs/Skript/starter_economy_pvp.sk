@@ -1,0 +1,84 @@
+# ==============================================================================
+# STARTER SMP SKRIPT — 15s COMBAT TAG, STARTER KIT & LOBBY-SAFE BOSSBAR
+# Indentation: strict 4 spaces (0 tabs)
+# ==============================================================================
+
+options:
+    prefix: &b[ExampleSMP]&r
+    combat_seconds: 15
+    lobby_world: lobby
+
+# 1. PvP Combat-Tag (15s anti-escape & anti-combat-log)
+on damage of player:
+    if attacker is a player:
+        if attacker is not victim:
+            if "%world of victim%" is not "{@lobby_world}":
+                set {smp.combat.until::%uuid of victim%} to now
+                add 15 seconds to {smp.combat.until::%uuid of victim%}
+                set {smp.combat.until::%uuid of attacker%} to now
+                add 15 seconds to {smp.combat.until::%uuid of attacker%}
+                send action bar "&c⚔ Đang giao chiến! Không được thoát game hoặc dịch chuyển (15s)" to victim
+                send action bar "&c⚔ Đang giao chiến! Không được thoát game hoặc dịch chuyển (15s)" to attacker
+
+on command:
+    if player is set:
+        set {_u} to uuid of player
+        if {smp.combat.until::%{_u}%} is set:
+            if {smp.combat.until::%{_u}%} > now:
+                if command is "spawn" or "rtp" or "home" or "tpa" or "menu" or "modes":
+                    cancel event
+                    send "{@prefix} &cBạn đang trong giao chiến, chưa thể dùng lệnh dịch chuyển!" to player
+
+on quit:
+    set {_u} to uuid of player
+    if {smp.combat.until::%{_u}%} is set:
+        if {smp.combat.until::%{_u}%} > now:
+            delete {smp.combat.until::%{_u}%}
+            kill player
+            broadcast "{@prefix} &e%player% &fđã thoát game khi đang giao chiến!"
+    delete {smp.bossbar.state::%{_u}%}
+
+# 2. Daily Starter Kit (/tanthu) with 24-hour cooldown
+command /tanthu:
+    trigger:
+        set {_u} to uuid of player
+        if {smp.kit.last::%{_u}%} is set:
+            set {_diff} to difference between {smp.kit.last::%{_u}%} and now
+            if {_diff} < 24 hours:
+                send "{@prefix} &cBạn đã nhận quà tân thủ hôm nay rồi! Vui lòng quay lại sau." to player
+                stop
+        set {smp.kit.last::%{_u}%} to now
+        give player 1 iron sword
+        give player 1 iron pickaxe
+        give player 16 cooked beef
+        send "{@prefix} &aĐã nhận bộ trang bị hỗ trợ thành công!" to player
+
+# 3. Lobby-Safe Market Tax BossBar (Automatically hidden in 'lobby' world!)
+every 20 ticks:
+    loop all players:
+        updateServerInfoBar(loop-player)
+
+function updateServerInfoBar(p: player):
+    set {_u} to uuid of {_p}
+    set {_bar} to "examplesmp:%{_u}%"
+
+    if "%world of {_p}%" is "{@lobby_world}":
+        if {smp.bossbar.init::%{_u}%} is true:
+            if {smp.bossbar.state::%{_u}%} is not "HIDDEN":
+                set {smp.bossbar.state::%{_u}%} to "HIDDEN"
+                execute console command "minecraft:bossbar set %{_bar}% visible false"
+        stop
+
+    if {smp.bossbar.init::%{_u}%} is not true:
+        set {smp.bossbar.init::%{_u}%} to true
+        execute console command "minecraft:bossbar add %{_bar}% ""Thông tin thị trường"""
+        execute console command "minecraft:bossbar set %{_bar}% color blue"
+        execute console command "minecraft:bossbar set %{_bar}% style progress"
+        execute console command "minecraft:bossbar set %{_bar}% max 100"
+        execute console command "minecraft:bossbar set %{_bar}% value 100"
+        execute console command "minecraft:bossbar set %{_bar}% players %{_p}%"
+
+    if {smp.bossbar.state::%{_u}%} is not "VISIBLE":
+        set {smp.bossbar.state::%{_u}%} to "VISIBLE"
+        execute console command "minecraft:bossbar set %{_bar}% visible true"
+        execute console command "minecraft:bossbar set %{_bar}% players %{_p}%"

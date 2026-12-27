@@ -1,0 +1,29 @@
+name: Validate Configs & Resource Pack Template
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Lint YAML, JSON, Skript & RP Skeleton
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Run Config & Skript Linter
+        run: python3 tools/lint_configs.py
+
+      - name: Validate Dual-Format Resource Pack Skeleton
+        run: python3 examples/resource-pack-template/tools/validate_rp.py

@@ -1,0 +1,11 @@
+# Starter Native Dialog Configuration (Paper 1.21.6+ / 26.3)
+waiting-lobby:
+  enabled: true
+  world: "lobby"
+  x: 0.5
+  y: 100.0
+  z: 0.5
+
+worlds:
+  survival: "world"
+  arena: "arena"

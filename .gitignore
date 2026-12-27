@@ -1,0 +1,17 @@
+# Build & IDE artifacts
+target/
+build/
+out/
+*.class
+*.jar
+.gradle/
+.idea/
+*.iml
+.vscode/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+__pycache__/
