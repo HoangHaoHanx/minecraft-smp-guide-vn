@@ -8,12 +8,12 @@ header-footer:
     default:
       header:
         - ''
-        - '&#38bdf8&lEXAMPLE SMP &8• &7Sinh Tồn'
-        - '&7Trực tuyến: &a%online% &8| &7TPS: &a%tps%'
+        - '&#38bdf8&lEXAMPLE SMP &8• &7Survival Network'
+        - '&7Online: &a%online% &8| &7TPS: &a%tps%'
         - ''
       footer:
         - ''
-        - '&7Ping: &f%ping%ms &8| &7Giờ: &f%time%'
+        - '&7Ping: &f%ping%ms &8| &7Time: &f%time%'
         - '&#7dd3fcplay.examplesmp.local'
         - ''
 
@@ -42,9 +42,9 @@ scoreboard:
       title: '&#38bdf8&lEXAMPLE SMP'
       lines:
         - ''
-        - '&b| &7Tên: &f%player%'
+        - '&b| &7Name: &f%player%'
         - '&b| &7Rank: &r%luckperms_prefix%'
-        - '&b| &7Xu: &e%vault_eco_balance_formatted%$'
+        - '&b| &7Balance: &e%vault_eco_balance_formatted%$'
         - '&b| &7K/D: &a%statistic_player_kills%&8/&c%statistic_deaths%'
         - '&b| &7Ping: &f%ping%ms'
         - ''

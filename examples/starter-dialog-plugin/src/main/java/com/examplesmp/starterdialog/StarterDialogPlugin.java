@@ -47,7 +47,7 @@ public final class StarterDialogPlugin extends JavaPlugin implements Listener {
     }
 
     /**
-     * Leave .font(...) unset and bold=false so the player's own Vietnamese pixel font pack renders cleanly!
+     * Leave .font(...) unset and bold=false so the player's own client pixel font pack renders cleanly!
      */
     private static Component cleanLabel(String text, int hexColor) {
         return Component.text(text)
@@ -81,8 +81,8 @@ public final class StarterDialogPlugin extends JavaPlugin implements Listener {
     }
 
     public void openDevicePicker(Player player) {
-        ActionButton mobileBtn = ActionButton.builder(cleanLabel("Điện thoại  •  Nút bấm gọn nhẹ", 0x4ade80))
-                .width(230)
+        ActionButton mobileBtn = ActionButton.builder(cleanLabel("Mobile Launcher  •  Compact Touch Buttons", 0x4ade80))
+                .width(240)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p && p.isOnline()) {
                         Bukkit.getScheduler().runTask(this, () -> {
@@ -93,8 +93,8 @@ public final class StarterDialogPlugin extends JavaPlugin implements Listener {
                 }, singleUseOpts()))
                 .build();
 
-        ActionButton desktopBtn = ActionButton.builder(cleanLabel("Máy tính  •  Giao diện đầy đủ", 0x7dd3fc))
-                .width(230)
+        ActionButton desktopBtn = ActionButton.builder(cleanLabel("Desktop PC  •  Full Graphical Layout", 0x7dd3fc))
+                .width(240)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p && p.isOnline()) {
                         Bukkit.getScheduler().runTask(this, () -> {
@@ -105,11 +105,11 @@ public final class StarterDialogPlugin extends JavaPlugin implements Listener {
                 }, singleUseOpts()))
                 .build();
 
-        DialogBase base = DialogBase.builder(cleanLabel("Chọn thiết bị chơi", 0x4ade80))
+        DialogBase base = DialogBase.builder(cleanLabel("Select Your Device", 0x4ade80))
                 .canCloseWithEscape(true)
                 .pause(false)
                 .body(List.of(DialogBody.plainMessage(
-                        cleanLabel("Chọn thiết bị bạn đang sử dụng để tối ưu giao diện:", 0xe5e7eb), 320)))
+                        cleanLabel("Choose your device type for the smoothest interface experience:", 0xe5e7eb), 320)))
                 .build();
 
         player.showDialog(Dialog.create(f -> f.empty()
@@ -121,7 +121,7 @@ public final class StarterDialogPlugin extends JavaPlugin implements Listener {
         int online = Bukkit.getOnlinePlayers().size();
         int ping = Math.max(0, player.getPing());
 
-        ActionButton survivalBtn = ActionButton.builder(cleanLabel("Chế độ Sinh Tồn SMP", 0x4ade80))
+        ActionButton survivalBtn = ActionButton.builder(cleanLabel("Survival SMP", 0x4ade80))
                 .width(230)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p && p.isOnline()) {
@@ -130,7 +130,7 @@ public final class StarterDialogPlugin extends JavaPlugin implements Listener {
                 }, singleUseOpts()))
                 .build();
 
-        ActionButton arenaBtn = ActionButton.builder(cleanLabel("Đấu Trường PvP", 0xfbbf24))
+        ActionButton arenaBtn = ActionButton.builder(cleanLabel("PvP Arena", 0xfbbf24))
                 .width(230)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p && p.isOnline()) {
@@ -139,15 +139,15 @@ public final class StarterDialogPlugin extends JavaPlugin implements Listener {
                 }, singleUseOpts()))
                 .build();
 
-        ActionButton closeBtn = ActionButton.builder(cleanLabel("Đóng", 0xffffff))
+        ActionButton closeBtn = ActionButton.builder(cleanLabel("Close", 0xffffff))
                 .width(140)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p) Bukkit.getScheduler().runTask(this, p::closeDialog);
                 }, singleUseOpts()))
                 .build();
 
-        Component statusLine = cleanLabel("Trực tuyến: " + online + "  •  Ping: " + ping + "ms", 0x9ca3af);
-        DialogBase base = DialogBase.builder(cleanLabel("ExampleSMP  •  Chọn chế độ", 0x4ade80))
+        Component statusLine = cleanLabel("Online: " + online + "  •  Ping: " + ping + "ms", 0x9ca3af);
+        DialogBase base = DialogBase.builder(cleanLabel("ExampleSMP  •  Select Mode", 0x4ade80))
                 .canCloseWithEscape(true)
                 .pause(false)
                 .body(List.of(DialogBody.plainMessage(statusLine, 320)))

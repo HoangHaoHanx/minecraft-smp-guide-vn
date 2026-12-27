@@ -1,5 +1,5 @@
 # ==============================================================================
-# STARTER SMP SKRIPT — 15s COMBAT TAG, STARTER KIT & LOBBY-SAFE BOSSBAR
+# STARTER SMP SKRIPT — 15s COMBAT TAG, DAILY STARTER KIT & LOBBY-SAFE BOSSBAR
 # Indentation: strict 4 spaces (0 tabs)
 # ==============================================================================
 
@@ -17,8 +17,8 @@ on damage of player:
                 add 15 seconds to {smp.combat.until::%uuid of victim%}
                 set {smp.combat.until::%uuid of attacker%} to now
                 add 15 seconds to {smp.combat.until::%uuid of attacker%}
-                send action bar "&c⚔ Đang giao chiến! Không được thoát game hoặc dịch chuyển (15s)" to victim
-                send action bar "&c⚔ Đang giao chiến! Không được thoát game hoặc dịch chuyển (15s)" to attacker
+                send action bar "&c⚔ In Combat! Teleportation and logging out are disabled (15s)" to victim
+                send action bar "&c⚔ In Combat! Teleportation and logging out are disabled (15s)" to attacker
 
 on command:
     if player is set:
@@ -27,7 +27,7 @@ on command:
             if {smp.combat.until::%{_u}%} > now:
                 if command is "spawn" or "rtp" or "home" or "tpa" or "menu" or "modes":
                     cancel event
-                    send "{@prefix} &cBạn đang trong giao chiến, chưa thể dùng lệnh dịch chuyển!" to player
+                    send "{@prefix} &cYou cannot use teleport commands while in combat!" to player
 
 on quit:
     set {_u} to uuid of player
@@ -35,23 +35,23 @@ on quit:
         if {smp.combat.until::%{_u}%} > now:
             delete {smp.combat.until::%{_u}%}
             kill player
-            broadcast "{@prefix} &e%player% &fđã thoát game khi đang giao chiến!"
+            broadcast "{@prefix} &e%player% &flogged out during combat!"
     delete {smp.bossbar.state::%{_u}%}
 
-# 2. Daily Starter Kit (/tanthu) with 24-hour cooldown
-command /tanthu:
+# 2. Daily Starter Kit (/starterkit) with 24-hour cooldown
+command /starterkit:
     trigger:
         set {_u} to uuid of player
         if {smp.kit.last::%{_u}%} is set:
             set {_diff} to difference between {smp.kit.last::%{_u}%} and now
             if {_diff} < 24 hours:
-                send "{@prefix} &cBạn đã nhận quà tân thủ hôm nay rồi! Vui lòng quay lại sau." to player
+                send "{@prefix} &cYou already claimed your starter kit today! Please come back later." to player
                 stop
         set {smp.kit.last::%{_u}%} to now
         give player 1 iron sword
         give player 1 iron pickaxe
         give player 16 cooked beef
-        send "{@prefix} &aĐã nhận bộ trang bị hỗ trợ thành công!" to player
+        send "{@prefix} &aClaimed daily starter kit!" to player
 
 # 3. Lobby-Safe Market Tax BossBar (Automatically hidden in 'lobby' world!)
 every 20 ticks:
@@ -71,7 +71,7 @@ function updateServerInfoBar(p: player):
 
     if {smp.bossbar.init::%{_u}%} is not true:
         set {smp.bossbar.init::%{_u}%} to true
-        execute console command "minecraft:bossbar add %{_bar}% ""Thông tin thị trường"""
+        execute console command "minecraft:bossbar add %{_bar}% ""Market Tax: +10%% Buy | -5%% Sell"""
         execute console command "minecraft:bossbar set %{_bar}% color blue"
         execute console command "minecraft:bossbar set %{_bar}% style progress"
         execute console command "minecraft:bossbar set %{_bar}% max 100"

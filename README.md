@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧭 CẨM NANG & BỘ KHUNG CHUẨN MỞ SERVER MINECRAFT SMP TỪ A–Z (`1.21.6+` / `26.3`)
+# 🧭 MODERN MINECRAFT SMP SERVER GUIDE & CLEAN STARTER BLUEPRINT (`1.21.6+` / `26.3`)
 
 ![PaperMC](https://img.shields.io/badge/Core-PaperMC_%7C_LeafMC_1.21.6%2B_%2F_26.3-22c55e?style=for-the-badge)
 ![Java](https://img.shields.io/badge/JDK-Java_21_%7C_GraalVM_25-3b82f6?style=for-the-badge)
@@ -9,85 +9,108 @@
 ![CI](https://github.com/HoangHaoHanx/minecraft-smp-guide-vn/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/License-MIT-0ea5e9?style=for-the-badge)
 
-**Tài liệu hướng dẫn thực chiến & bộ khung khởi tạo sạch (Clean Boilerplate) giúp tự xây dựng một Server Minecraft SMP chuyên nghiệp, mượt trên cả Máy Tính lẫn Điện Thoại (Zalith / Horizon / Pojav / Bedrock):**  
-Sảnh chờ cô lập sạch HUD • **Paper Native Dialog UI phân luồng Điện thoại / Máy tính** • Gói Resource Pack đa phiên bản (`items/*.json` + `models/item/*.json`) • Cấu hình **ForcePack chống chặn Cloudflare HTTP 429** • Kinh tế chống lạm phát & Tối ưu cứng **20.0 TPS**
+**A battle-tested engineering handbook and clean open-source boilerplate for building modern Minecraft SMP servers optimized for both Desktop PCs and Mobile Launchers (Zalith, Horizon, PojavLauncher, Bedrock):**  
+HUD-Isolated Waiting Lobby • **Paper Native Dialog UI with Mobile/Desktop Routing** • Dual-Format Resource Packs (`items/*.json` + `models/item/*.json`) • **Cloudflare HTTP 429-Safe ForcePack Setup** • Inflation-Resistant Economy & **20.0 TPS Tuning**
 
 </div>
 
 ---
 
-## 📌 Mục Lục Nhanh
+## 📌 Table of Contents
 
-1. [🏗️ Kiến Trúc Luồng Vào Server SMP Chuẩn Hiện Đại](#️-1-kiến-trúc-luồng-vào-server-smp-chuẩn-hiện-đại)
-2. [📦 Danh Sách Plugin Cốt Lõi Khuyên Dùng (Miễn Phí & Nhẹ)](#-2-danh-sách-plugin-cốt-lõi-khuyên-dùng-miễn-phí--nhẹ)
-3. [📚 Bộ 4 Chương Hướng Dẫn Chuyên Sâu (`docs/`)](#-3-bộ-4-chương-hướng-dẫn-chuyên-sâu-docs)
-4. [🗂️ Cấu Trúc Bộ Khung Mẫu Sạch (`examples/`)](#️-4-cấu-trúc-bộ-khung-mẫu-sạch-examples)
-5. [🛠️ 5 Lỗi Kinh Điển Khi Mở Server SMP & Cách Xử Lý Triệt Để](#️-5-lỗi-kinh-điển-khi-mở-server-smp--cách-xử-lý-triệt-để)
-6. [🚀 Lộ Trình Khởi Chạy Nhanh Trong 15 Phút](#-6-lộ-trình-khởi-chạy-nhanh-trong-15-phút)
+1. [🏗️ Modern SMP Entry & Multi-World Architecture](#️-1-modern-smp-entry--multi-world-architecture)
+2. [🌟 Server Design & UI Inspirations](#-2-server-design--ui-inspirations)
+3. [📦 Verified Official Plugin Sources (Zero Unsafe Leaks)](#-3-verified-official-plugin-sources-zero-unsafe-leaks)
+4. [📚 Deep-Dive Engineering Chapters (`docs/`)](#-4-deep-dive-engineering-chapters-docs)
+5. [🗂️ Clean Starter Boilerplate Structure (`examples/`)](#️-5-clean-starter-boilerplate-structure-examples)
+6. [🛠️ 5 Classic SMP Pitfalls & Permanent Fixes](#️-6-5-classic-smp-pitfalls--permanent-fixes)
+7. [🚀 15-Minute Quickstart Roadmap](#-7-15-minute-quickstart-roadmap)
+8. [👥 Credits & Authorship](#-8-credits--authorship)
 
 ---
 
-## 🏗️ 1. Kiến Trúc Luồng Vào Server SMP Chuẩn Hiện Đại
+## 🏗️ 1. Modern SMP Entry & Multi-World Architecture
 
-Thay vì thả người chơi rơi thẳng vào thế giới Sinh Tồn khi chưa tải xong Resource Pack và chưa đăng nhập (dễ bị quái đánh, lộ tọa độ căn cứ, rối mắt bởi Chat/Scoreboard/BossBar), kiến trúc chuẩn tách riêng **Sảnh Chờ Cô Lập (`lobby`)** như sau:
+Instead of dropping unauthenticated players straight into your Survival world before their Resource Pack loads (exposing base coordinates, risking mob deaths, and cluttering the screen with Chat, Scoreboards, and BossBars), this architecture routes connections through an **Isolated Waiting Lobby (`lobby`)**:
 
 ```mermaid
 flowchart TD
-    A["Người chơi kết nối vào Server"] --> B["Lưu tọa độ Sinh Tồn cũ & Đưa vào Sảnh Chờ 'lobby'"]
-    B --> C["Ẩn tạm Chat, Scoreboard (TAB) & BossBar ở Sảnh Chờ"]
-    C --> D["ForcePack tải Resource Pack (Chống lỗi HTTP 429)"]
-    D --> E{"Chọn Thiết Bị Chơi"}
-    E -->|"Điện Thoại (Zalith / Horizon / Pojav)"| F["Khung Đăng Nhập Gọn Nhẹ (Không đè ảnh nền)"]
-    E -->|"Máy Tính (Desktop)"| G["Khung Đăng Nhập Đồ Họa Custom Font UI"]
-    F --> H["Menu Chế Độ Nút Bấm Chuẩn (Chống lỗi cảm ứng)"]
-    G --> I["Khung Chọn Chế Độ Đồ Họa + Thẻ Chế Độ"]
-    H --> J["Vào Sinh Tồn SMP / Đấu Trường PvP & Bật lại Chat + Scoreboard + BossBar"]
+    A["Player Connects to Server"] --> B["Save Previous Survival Coords & Move to Isolated 'lobby'"]
+    B --> C["Silence Chat, TAB Scoreboard & BossBars Inside Waiting Lobby"]
+    C --> D["ForcePack Delivers Resource Pack (Cloudflare HTTP 429-Safe)"]
+    D --> E{"Pre-Auth Device Picker"}
+    E -->|"Mobile (Zalith / Horizon / Pojav)"| F["Frameless Native Login / Register UI (No Heavy Book Bitmap)"]
+    E -->|"Desktop PC"| G["Graphical Custom-Font Book Login / Register UI"]
+    F --> H["Touch-Safe Native ActionButton Mode Selector"]
+    G --> I["3D Banner Card Mode Selector + Quick Switch Button"]
+    H --> J["Teleport to Survival SMP / PvP Arena & Restore Chat + Scoreboard + BossBars"]
     I --> J
 ```
 
 ---
 
-## 📦 2. Danh Sách Plugin Cốt Lõi Khuyên Dùng (Miễn Phí & Nhẹ)
+## 🌟 2. Server Design & UI Inspirations
 
-| Nhóm Chức Năng | Plugin Khuyên Dùng | Ghi Chú Quan Trọng |
-| :--- | :--- | :--- |
-| **Nhân Server (Core)** | `PaperMC` hoặc `LeafMC` (`1.21.6+` / `26.3`) | Chạy trên **JDK 21** hoặc **GraalVM 25**, hỗ trợ đầy đủ Native Dialog API. |
-| **Đa Thế Giới** | `Multiverse-Core` + `VoidGen` | Tạo thế giới `lobby` rỗng (0 tốn RAM chunk), `world` (Sinh tồn) và `arena` (PvP). |
-| **Bảo Mật Tài Khoản** | `AuthMeReloaded` (Bản Paper Fork `6.0+`) | Đặt `SaveQuitLocation: false`, `hideChat: true`, tắt dialog tiếng Anh mặc định nếu dùng UI riêng. |
-| **Gói Tài Nguyên** | `ForcePack` | Đặt `generate-hash: false` & `verify: false` kèm mã `SHA-1` tính sẵn để không bị Cloudflare chặn. |
-| **Phân Quyền & Tiền Tệ** | `LuckPerms` + `Vault` + `EssentialsX` | Quản lý nhóm quyền (Rank), tiền tệ cơ bản và lệnh tiện ích. |
-| **Giao Diện Bảng Điểm** | `TAB` + `PlaceholderAPI` | Tối đa 7–9 dòng gọn nhẹ cho màn hình điện thoại; dùng `display-condition: '%world%!=lobby'`. |
-| **Đa Phiên Bản / Đa Nền Tảng** | `ViaVersion` + `ViaBackwards` (+ `Geyser` & `Floodgate`) | Cho phép nhiều phiên bản cùng tham gia; tự chuyển về hướng dẫn Chat cho máy `< 1.21.6` / Bedrock. |
-| **Tạo Sẵn Bản Đồ & RTP** | `Chunky` + `BetterRTP` | Dùng `Chunky` pre-gen bán kính `5000` block trước giờ mở server để `/rtp` không gây tụt TPS. |
+The architectural patterns and UX workflows documented in this repository draw inspiration from several leading modern Minecraft networks (all code, configs, and assets in this repo are written **100% from scratch** as clean educational examples):
 
----
-
-## 📚 3. Bộ 4 Chương Hướng Dẫn Chuyên Sâu (`docs/`)
-
-Toàn bộ kiến thức thiết kế, công thức tính toán toạ độ UI và cấu hình thực tế được trình bày chi tiết từng bước tại thư mục `docs/`:
-
-- 📖 **[Chương 1 — Kiến Trúc Đa Thế Giới & Sảnh Chờ Cô Lập](docs/01-kien-truc-da-the-gioi-sanh-cho.md)**: Cách tách `lobby` / `world` / `arena`, lưu-khôi phục tọa độ Sinh Tồn, tạo phòng tối cục bộ phía Client (`sendBlockChange`) và ẩn sạch Chat, Scoreboard, BossBar trước khi vào game.
-- 📖 **[Chương 2 — Lập Trình Native Dialog UI Cho Cả Điện Thoại & Máy Tính](docs/02-native-dialog-ui-mobile-pc.md)**: Cách phân luồng Mobile vs PC, quy tắc `ascent <= 8` chống bị vùng cắt `ScrollableLayout (y = 33)` xén mất đỉnh ảnh, cách giữ nguyên phông chữ gói tài nguyên của máy người chơi (`font = null`, `bold = false`), và thuật toán mở lại bảng khi bấm nhầm nút `Back` trên Android mà không làm mất mật khẩu đang gõ.
-- 📖 **[Chương 3 — Resource Pack Đa Phiên Bản & ForcePack Chống Lỗi 429](docs/03-resource-pack-va-forcepack.md)**: Khai báo song song `items/*.json` (`range_dispatch`) và `models/item/*.json` (`overrides`), công thức tính độ rộng `advance` của Bitmap Font và cách cấu hình `ForcePack` trên Shared Hosting.
-- 📖 **[Chương 4 — Kinh Tế Chống Lạm Phát, Rank, PvP & Tối Ưu 20 TPS](docs/04-kinh-te-rank-pvp-va-toi-uu-tps.md)**: Thiết kế Scoreboard không đè nút cảm ứng, cơ chế thuế chống lạm phát, luật Combat-Tag 15 giây và tinh chỉnh `Paper` / `spigot.yml` / `Chunky`.
+- **[Hoplite (`hoplite.gg`)](https://hoplite.gg/)**:
+  - Inspired the **client-side blackout waiting capsule** (`3x4x3` black concrete room with hidden players) and the **dark obsidian 3D-card Game Mode Selector** featuring live player counts and a clean bottom action bar.
+- **NewGen SMP & Modern RPG Survival Networks**:
+  - Inspired the **strict Resource-Pack-first pipeline** (preventing premature English auth popups during pack loading) and the **2-page open royal book graphical authentication flow** built on Paper's Native Dialog API.
+- **[DonutSMP (`donutsmp.net`)](https://donutsmp.net/)**:
+  - Inspired the **minimalist, mobile-friendly Scoreboard & HUD philosophy** (compact 7–9 line sidebar without wide `&m` strikethrough bars overlapping touch controls), **fast Survival + PvP Arena loop**, **15-second Combat-Tag anti-escape rules**, and **tax-balanced economy sinks**.
+- **[Origin Realms](https://originrealms.com/) & [MCC Island](https://mccisland.net/)**:
+  - Inspired **vanilla-native custom font bitmap UI engineering** (`ascent <= 8` scissor-safe sprites, positive/negative pixel spacer providers `\uF801..\uF82C`) and **dual-version custom item pipelines** requiring zero client mods.
 
 ---
 
-## 🗂️ 4. Cấu Trúc Bộ Khung Mẫu Sạch (`examples/`)
+## 📦 3. Verified Official Plugin Sources (Zero Unsafe Leaks)
+
+> [!CAUTION]
+> **Never** download plugins from "leaked/cracked" forums — injected malware (`Hostflow`, `Fractureiser`, or backdoor op-grants) is the #1 cause of compromised Minecraft servers. Every core plugin below is **free/open-source** from its official upstream source:
+
+| Category | Plugin / Software | Official Download Source | Production Note |
+| :--- | :--- | :--- | :--- |
+| **Server Core** | `PaperMC` (`1.21.6+` / `26.3`) | [papermc.io/downloads/paper](https://papermc.io/downloads/paper) | Official upstream core with Native Dialog API support. |
+| **High-Perf Fork** | `LeafMC` | [leafmc.one](https://www.leafmc.one/) • [GitHub](https://github.com/Winds-Studio/Leaf) | Async pathfinding & tracker optimizations for larger player counts. |
+| **Multi-World** | `Multiverse-Core` + `VoidGen` | [Multiverse (Modrinth)](https://modrinth.com/plugin/multiverse-core) • [VoidGen (Modrinth)](https://modrinth.com/plugin/voidgen) | Isolates zero-RAM void `lobby` from `world` and `arena`. |
+| **Authentication** | `AuthMeReloaded` (`6.0+`) | [GitHub](https://github.com/AuthMe/AuthMeReloaded) • [CodeMC CI](https://ci.codemc.io/job/AuthMe/job/AuthMeReloaded/) | Set `SaveQuitLocation: false` & `hideChat: true` for lobby flow. |
+| **Resource Pack** | `ForcePack` | [Modrinth](https://modrinth.com/plugin/forcepack) • [GitHub](https://github.com/SamB440/ForcePack) | Set `generate-hash: false` & `verify: false` with precomputed SHA-1. |
+| **Permissions** | `LuckPerms` | [luckperms.net](https://luckperms.net/download) • [Modrinth](https://modrinth.com/plugin/luckperms) | Industry-standard group, prefix, and meta permission engine. |
+| **Economy & Core** | `Vault` + `EssentialsX` | [EssentialsX](https://essentialsx.net/downloads.html) • [Vault (SpigotMC)](https://www.spigotmc.org/resources/vault.34315/) | Economy bridge, warps, spawn, and base admin commands. |
+| **Player Shops** | `QuickShop-Hikari` | [Modrinth](https://modrinth.com/plugin/quickshop-hikari) • [GitHub](https://github.com/Ghost-chu/QuickShop-Hikari) | Async chest-shop trading with built-in tax & protection hooks. |
+| **Scoreboard / Tab** | `TAB` + `PlaceholderAPI` | [TAB (Modrinth)](https://modrinth.com/plugin/tab-was-taken) • [PAPI (Modrinth)](https://modrinth.com/plugin/placeholderapi) | Use `display-condition: '%world%!=lobby'` to keep lobby clean. |
+| **World Pre-Gen** | `Chunky` + `BetterRTP` | [Chunky (Modrinth)](https://modrinth.com/plugin/chunky) • [BetterRTP (Modrinth)](https://modrinth.com/plugin/betterrtp) | Pre-generate a `5000`-block radius with `Chunky` before launch. |
+| **Scripting** | `Skript` | [GitHub Releases](https://github.com/SkriptLang/Skript/releases) | Fast custom gameplay mechanics without recompiling jars. |
+| **Multi-Version** | `ViaVersion` + `ViaBackwards` | [ViaVersion (Modrinth)](https://modrinth.com/plugin/viaversion) • [ViaBackwards (Modrinth)](https://modrinth.com/plugin/viabackwards) | Lets older Java clients join; fall back to chat auth for `< 1.21.6`. |
+| **Bedrock Bridge** | `GeyserMC` + `Floodgate` | [geysermc.org/download](https://geysermc.org/download) | Optional Bedrock crossplay; detect via `FloodgateApi`. |
+
+---
+
+## 📚 4. Deep-Dive Engineering Chapters (`docs/`)
+
+- 📖 **[Chapter 1 — Multi-World Architecture & Isolated Waiting Lobby](docs/01-multi-world-and-waiting-lobby.md)**: Separating `lobby` / `world` / `arena`, persisting and restoring exact Survival coordinates, client-side blackout capsules (`sendBlockChange`), and hiding Chat, Scoreboards, and BossBars until mode entry.
+- 📖 **[Chapter 2 — Paper Native Dialog UI for Mobile & Desktop](docs/02-native-dialog-ui-mobile-and-desktop.md)**: Pre-auth Mobile vs. Desktop routing, the `ascent <= 8` rule against `ScrollableLayout (y = 33)` top-scissor clipping, preserving client pixel-font packs (`font = null`, `bold = false`), and safe Android `Back`-key recovery without wiping password input.
+- 📖 **[Chapter 3 — Dual-Format Resource Packs & Anti-429 ForcePack Delivery](docs/03-dual-format-resource-packs-and-forcepack.md)**: Side-by-side `items/*.json` (`range_dispatch`) and `models/item/*.json` (`overrides`), Minecraft's bitmap-font advance width math, and preventing Cloudflare `HTTP 429` errors on shared hosting.
+- 📖 **[Chapter 4 — Inflation-Resistant Economy, Ranks, PvP & 20.0 TPS Tuning](docs/04-economy-ranks-pvp-and-20tps-tuning.md)**: Mobile-safe Scoreboards, market tax sinks, 15-second PvP Combat-Tagging, and `Paper` / `spigot.yml` / `Chunky` performance tuning.
+
+---
+
+## 🗂️ 5. Clean Starter Boilerplate Structure (`examples/`)
 
 ```text
 minecraft-smp-guide-vn/
-├── docs/                                      # 4 chương hướng dẫn chi tiết từ A-Z
+├── docs/                                      # 4 in-depth engineering chapters
 ├── examples/
-│   ├── starter-dialog-plugin/                 # Plugin Maven mẫu (Java 21+, Paper Native Dialog API)
-│   ├── resource-pack-template/                # Khung Resource Pack song song 1.20.x - 26.3 + trình kiểm tra SHA-1
-│   └── server-configs/                        # Cấu hình mẫu sạch cho ForcePack, TAB, AuthMe & Skript PvP/Kinh tế
+│   ├── starter-dialog-plugin/                 # Clean Maven plugin (Java 21+, Paper Native Dialog API)
+│   ├── resource-pack-template/                # Dual-format 1.20.x - 26.3 RP skeleton + SHA-1 validator
+│   └── server-configs/                        # Clean configs for ForcePack, TAB, AuthMe & Skript PvP/Tax
 ├── tools/
-│   └── lint_configs.py                        # Công cụ tự động kiểm tra cú pháp JSON, YAML & Skript (4-space)
-└── .github/workflows/ci.yml                   # GitHub Actions tự động kiểm định toàn bộ file mẫu
+│   └── lint_configs.py                        # Automated JSON, YAML & 4-space Skript syntax linter
+└── .github/workflows/ci.yml                   # GitHub Actions CI verifying all templates on every push
 ```
 
-Bạn có thể chạy kiểm tra toàn bộ cấu hình và gói Resource Pack mẫu ngay trên máy (Linux / macOS / Windows / Termux):
+Run local validation across Linux, macOS, Windows, or Android (Termux):
 ```bash
 python3 tools/lint_configs.py
 python3 examples/resource-pack-template/tools/validate_rp.py
@@ -95,28 +118,35 @@ python3 examples/resource-pack-template/tools/validate_rp.py
 
 ---
 
-## 🛠️ 5. Lỗi Kinh Điển Khi Mở Server SMP & Cách Xử Lý Triệt Để
+## 🛠️ 6. 5 Classic SMP Pitfalls & Permanent Fixes
 
-| Hiện Tượng Lỗi Thực Tế | Nguyên Nhân Gốc | Cách Khắc Phục Nhanh |
+| Real-World Symptom | Root Cause | Permanent Solution |
 | :--- | :--- | :--- |
-| **`ForcePack` báo lỗi `HTTP 429` không tải được RP** | IP chung của Hosting bị Cloudflare (`mc-packs.net`) giới hạn lượt tải từ phía Server. | Tính sẵn mã `SHA-1` trên máy cá nhân, điền vào `hashes`, đặt `generate-hash: false` và `verify: false`. |
-| **Chữ tiếng Việt trên nút bấm bị nhòe hoặc sai phông chữ** | Plugin ép `.font("minecraft:default")` và bật `TextDecoration.BOLD = true` làm nhân đôi nét pixel. | Để `font` trống (`null`) và đặt `TextDecoration.BOLD = false` trên toàn bộ nhãn `ActionButton`. |
-| **Ảnh nền Custom UI trong Dialog bị cắt mất phần đỉnh** | Giá trị `ascent` trong `font/ui.json` lớn hơn `8` nên vượt quá mép cắt trên `y = 33` của `ScrollableLayout`. | Luôn đặt `"ascent": 8` (hoặc `<= 8`) cho mọi sprite hiển thị trong `PlainMessageDialogBody`. |
-| **Người chơi Điện thoại bấm thẻ ảnh không ăn hoặc kẹt khi bấm nút Back** | Vùng chạm `ClickEvent` trên ký tự ảnh khó bấm trên màn cảm ứng; phím Back đóng hộp thoại ở sảnh chờ. | Cho chọn **Điện thoại / Máy tính** ngay đầu tiên; bản Điện thoại dùng 100% `ActionButton` chuẩn + tự mở lại khi phát hiện xoay góc nhìn / chạm màn hình. |
-| **Chat, Scoreboard và BossBar đè lên bảng Đăng nhập** | Các plugin `TAB`, `ClearLag`, `AuthMe` và BossBar chạy ngay cả khi người chơi đang đứng ở thế giới sảnh chờ. | Gắn `display-condition: '%world%!=lobby'` cho `TAB`, bật `hideChat: true` trong `AuthMe`, và tắt BossBar khi `%world% == lobby`. |
+| **`ForcePack` fails with `HTTP 429` on startup** | Shared hosting IPv4 is rate-limited by Cloudflare (`mc-packs.net`) during server-side hash checks. | Precompute the 40-char `SHA-1` locally, put it in `hashes`, and set `generate-hash: false` & `verify: false`. |
+| **Blurred or wrong font on dialog buttons** | Server forces `.font("minecraft:default")` and `TextDecoration.BOLD = true`, smearing custom pixel-font packs. | Leave `.font(...)` unset (`null`) and set `TextDecoration.BOLD = false` on all `ActionButton` labels. |
+| **Top of custom UI dialog image is sliced off** | Font bitmap `ascent > 8` extends above `DialogScreen`'s `ScrollableLayout` top scissor boundary (`y = 33`). | Declare `"ascent": 8` (or `<= 8`) for every UI sprite in `font/ui.json`. |
+| **Mobile players miss card clicks or get stuck on `Back`** | Inline `ClickEvent` bitmap glyphs have finicky touch hitboxes; Android `Back` key closes waiting dialogs. | Route Mobile vs. Desktop first; use 100% native `ActionButton` menus on Mobile + reopen on camera rotation / arm-swing tap. |
+| **Chat, Scoreboard & BossBar clutter the Login screen** | `TAB`, `AuthMe`, `ClearLag`, and BossBar tasks still broadcast to players standing in the waiting world. | Add `display-condition: '%world%!=lobby'` in `TAB`, set `hideChat: true` in `AuthMe`, and hide BossBars in `lobby`. |
 
 ---
 
-## 🚀 6. Lộ Trình Khởi Chạy Nhanh Trong 15 Phút
+## 🚀 7. 15-Minute Quickstart Roadmap
 
-1. **Bước 1**: Chuẩn bị nhân **PaperMC / LeafMC** (`1.21.6+` hoặc `26.3`) trên **JDK 21 / GraalVM 25** *(nếu chưa có trình cài tự động, bạn có thể tham khảo bộ công cụ [Install_minecraft_server](https://github.com/HoangHaoHanx/Install_minecraft_server))*.
-2. **Bước 2**: Cài cụm plugin nền tảng (`Multiverse-Core`, `VoidGen`, `AuthMe`, `ForcePack`, `LuckPerms`, `Vault`, `TAB`) và tạo thế giới sảnh chờ `/mv create lobby normal -g VoidGen`.
-3. **Bước 3**: Tham khảo các tệp cấu hình sạch trong `examples/server-configs/` để thiết lập `TAB`, `AuthMe` và `ForcePack`.
-4. **Bước 4**: Đóng gói Resource Pack từ khung `examples/resource-pack-template/`, lấy mã `SHA-1` bằng `validate_rp.py` và điền vào `ForcePack/config.yml`.
-5. **Bước 5**: Biên dịch `examples/starter-dialog-plugin/` bằng `mvn package` (hoặc tùy biến theo nhu cầu riêng của server bạn), dùng `Chunky` tạo sẵn bán kính `5000` block cho thế giới Sinh Tồn rồi mở cổng đón người chơi!
+1. **Step 1**: Provision **PaperMC / LeafMC** (`1.21.6+` or `26.3`) on **JDK 21 / GraalVM 25** *(for automated cross-platform server setup, check out [Install_minecraft_server](https://github.com/HoangHaoHanx/Install_minecraft_server))*.
+2. **Step 2**: Install the core plugin stack from the [Official Plugin Sources](#-3-verified-official-plugin-sources-zero-unsafe-leaks) table and create your void lobby (`/mv create lobby normal -g VoidGen`).
+3. **Step 3**: Adapt the clean configurations in `examples/server-configs/` for `TAB`, `AuthMe`, and `ForcePack`.
+4. **Step 4**: Build your Resource Pack from `examples/resource-pack-template/`, compute its `SHA-1` via `validate_rp.py`, and paste the hash into `ForcePack/config.yml`.
+5. **Step 5**: Build `examples/starter-dialog-plugin/` with `mvn package`, pre-generate a `5000`-block radius in `world` using `Chunky`, and open your server!
 
 ---
 
-## 📄 Giấy Phép (License)
+## 👥 8. Credits & Authorship
 
-Dự án được phát hành công khai theo giấy phép **[MIT License](LICENSE)** — bạn hoàn toàn tự do tham khảo, học tập, chỉnh sửa và sử dụng cho máy chủ Minecraft của mình. Nếu thấy hữu ích, đừng quên để lại một **⭐ Star** ủng hộ dự án!
+- **Project Owner & Lead Author**: **[HoangHaoHanx](https://github.com/HoangHaoHanx)**
+- **AI Engineering & Documentation Assistant**: **Google Antigravity** *(Agentic AI Coding Assistant designed by the Google DeepMind team)*
+
+---
+
+## 📄 License
+
+Released under the **[MIT License](LICENSE)** — free to study, adapt, and build upon for your own Minecraft community. If this guide helped you build a cleaner server, consider leaving a **⭐ Star**!
